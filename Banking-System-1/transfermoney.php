@@ -22,6 +22,7 @@
 <body style="background-color : #BDC3C7;">
 <?php
     include 'config.php';
+    include 'functions.php';
     $sql = "SELECT * FROM users";
     $result = mysqli_query($conn,$sql);
 ?>
@@ -51,11 +52,11 @@
                     while($rows=mysqli_fetch_assoc($result)){
                 ?>
                     <tr style="color : black;">
-                        <td class="py-2"><?php echo $rows['id'] ?></td>
-                        <td class="py-2"><?php echo $rows['name']?></td>
-                        <td class="py-2"><?php echo $rows['email']?></td>
-                        <td class="py-2"><?php echo $rows['balance']?></td>
-                        <td><a href="selecteduserdetail.php?id= <?php echo $rows['id'] ;?>"> <button type="button" class="btn" style="background-color : #F8EEE7;">Transfer</button></a></td> 
+                        <td class="py-2"><?php echo e($rows['id']) ?></td>
+                        <td class="py-2"><?php echo e($rows['name'])?></td>
+                        <td class="py-2"><?php echo e($rows['email'])?></td>
+                        <td class="py-2"><?php echo e($rows['balance'])?></td>
+                        <td><a href="selecteduserdetail.php?id=<?php echo e($rows['id']) ;?>"> <button type="button" class="btn" style="background-color : #F8EEE7;">Transfer</button></a></td> 
                     </tr>
                 <?php
                     }

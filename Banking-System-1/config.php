@@ -5,10 +5,14 @@
 	$password = "";
 	$dbname = "Indian_bank";
 
-	$conn = mysqli_connect($servername, $username, $password, $dbname);
+	mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-	if(!$conn){
-		die("Could not connect to the database due to the following error --> ".mysqli_connect_error());
+	try {
+		$conn = mysqli_connect($servername, $username, $password, $dbname);
+		mysqli_set_charset($conn, "utf8mb4");
+	} catch (mysqli_sql_exception $error) {
+		error_log($error->getMessage());
+		die("Could not connect to the database. Check the settings in config.php.");
 	}
 
 ?>

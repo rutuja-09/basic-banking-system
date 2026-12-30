@@ -13,19 +13,22 @@
 <body style="background-color : #F4DECB;">
 <?php
     include 'config.php';
+    include 'functions.php';
     if(isset($_POST['submit'])){
-    $name=$_POST['name'];
-    $email=$_POST['email'];
-    $balance=$_POST['balance'];
-    $sql="insert into users(name,email,balance) values('{$name}','{$email}','{$balance}')";
-    $result=mysqli_query($conn,$sql);
-    if($result){
-               echo "<script> alert('Hurray! User created');
-                               window.location='transfermoney.php';
-                     </script>";
-                    
+        $name=trim($_POST['name'] ?? '');
+        $email=filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
+        $balance=filter_var($_POST['balance'] ?? '', FILTER_VALIDATE_INT);
+
+        if($name === '' || !$email || strlen($email) > 30 || $balance === false || $balance < 0){
+            show_alert('Enter a name, a valid email of up to 30 characters and a balance of zero or more');
+        }
+        else{
+            $stmt=mysqli_prepare($conn,"insert into users(name,email,balance) values(?,?,?)");
+            mysqli_stmt_bind_param($stmt,'ssi',$name,$email,$balance);
+            mysqli_stmt_execute($stmt);
+            show_alert('Hurray! User created','transfermoney.php');
+        }
     }
-  }
 ?>
 
 <?php
@@ -55,10 +58,10 @@
               <input class="app-form-control" placeholder="NAME" type="text" name="name" required>
             </div>
             <div class="app-form-group">
-              <input class="app-form-control" placeholder="EMAIL" type="email" name="email" required>
+              <input class="app-form-control" placeholder="EMAIL" type="email" name="email" maxlength="30" required>
             </div>
             <div class="app-form-group">
-              <input class="app-form-control" placeholder="BALANCE" type="number" name="balance" required>
+              <input class="app-form-control" placeholder="BALANCE" type="number" name="balance" min="0" required>
             </div>
             <br>
             <div class="app-form-group button">

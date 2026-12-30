@@ -34,6 +34,7 @@
         <?php
 
             include 'config.php';
+            include 'functions.php';
 
             $sql ="select * from transaction";
 
@@ -44,11 +45,11 @@
         ?>
 
             <tr style="color : black;">
-            <td class="py-2"><?php echo $rows['sno']; ?></td>
-            <td class="py-2"><?php echo $rows['sender']; ?></td>
-            <td class="py-2"><?php echo $rows['receiver']; ?></td>
-            <td class="py-2"><?php echo $rows['balance']; ?> </td>
-            <td class="py-2"><?php echo $rows['datetime']; ?> </td>
+            <td class="py-2"><?php echo e($rows['sno']); ?></td>
+            <td class="py-2"><?php echo e($rows['sender']); ?></td>
+            <td class="py-2"><?php echo e($rows['receiver']); ?></td>
+            <td class="py-2"><?php echo e($rows['balance']); ?> </td>
+            <td class="py-2"><?php echo e($rows['datetime']); ?> </td>
                 
         <?php
             }
